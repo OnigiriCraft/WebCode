@@ -25,14 +25,14 @@ const INITIAL_FILES: WebCodeBackupFileItem[] = [
   {
     filePath: 'src/App.vue',
     content: [
-      '<script setup lang="ts">',
+      '\x3cscript setup lang="ts">',
       "import { ref } from 'vue'",
       "const title = ref<string>('WebCode')",
-      '</script>',
+      '\x3c/script>',
       '',
-      '<main>',
-      '  <h1>{{ title }}</h1>',
-      '</main>',
+      '\x3cmain>',
+      '  \x3ch1>{{ title }}\x3c/h1>',
+      '\x3c/main>',
       ''
     ].join('\n')
   },
