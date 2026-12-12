@@ -24,21 +24,23 @@ const FILES_STORAGE_KEY = 'webcode_full_files_v1'
 const INITIAL_FILES: WebCodeBackupFileItem[] = [
   {
     filePath: 'src/App.vue',
-    content: `<script setup lang="ts">
-import { ref } from 'vue'
-const title = ref<string>('WebCode')
-</script>
-
-<template>
-  <main>
-    <h1>{{ title }}</h1>
-  </main>
-</template>
-`
+    content: [
+      '<script setup lang="ts">',
+      "import { ref } from 'vue'",
+      "const title = ref<string>('WebCode')",
+      '</script>',
+      '',
+      '<template>',
+      '  <main>',
+      '    <h1>{{ title }}</h1>',
+      '  </main>',
+      '</template>',
+      ''
+    ].join('\n')
   },
   {
     filePath: 'database/autosave.sql',
-    content: `SELECT file_path, updated_at FROM editor_files ORDER BY updated_at DESC;`
+    content: 'SELECT file_path, updated_at FROM editor_files ORDER BY updated_at DESC;'
   }
 ]
 
