@@ -1,0 +1,40 @@
+{
+  "app": "WebCode",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-12T12:06:00.000Z",
+  "settings": {
+    "welcomeAccepted": false,
+    "bootRingDurationMs": 2200,
+    "showBootSteps": true,
+    "fontSizePx": 14,
+    "tabSize": 2,
+    "lineWrap": true,
+    "showLineNumbers": true,
+    "highlightActiveLine": true,
+    "defaultPreset": "vue3-ts",
+    "enableVueTsSupport": true,
+    "enableSqlSupport": true,
+    "autoSaveEnabled": true,
+    "autoSaveDelayMs": 600,
+    "saveToLocalStorage": true,
+    "mysql": {
+      "enabled": false,
+      "endpointUrl": "/api/autosave",
+      "workspaceKey": "webcode-default-workspace",
+      "timeoutMs": 5000
+    },
+    "pwaDisplayMode": "auto",
+    "enableWcoTitlebar": true,
+    "compactMobileHeader": true
+  },
+  "files": [
+    {
+      "filePath": "src/App.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nconst title = ref<string>('WebCode')\n</script>\n\n<template>\n  <main>\n    <h1>{{ title }}</h1>\n  </main>\n</template>\n"
+    },
+    {
+      "filePath": "database/autosave.sql",
+      "content": "SELECT file_path, updated_at FROM editor_files ORDER BY updated_at DESC;"
+    }
+  ]
+}
