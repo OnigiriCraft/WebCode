@@ -1,0 +1,25 @@
+{
+  "name": "WebCode",
+  "short_name": "WebCode",
+  "description": "HTML/CSS/JS, Vue 3 + TypeScript, Node.js/npm & SQL code editor with MySQL autosave",
+  "start_url": "/",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/images/webcode-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/webcode-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
