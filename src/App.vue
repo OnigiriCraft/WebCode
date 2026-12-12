@@ -30,11 +30,9 @@ const INITIAL_FILES: WebCodeBackupFileItem[] = [
       "const title = ref<string>('WebCode')",
       '</script>',
       '',
-      '<template>',
-      '  <main>',
-      '    <h1>{{ title }}</h1>',
-      '  </main>',
-      '</template>',
+      '<main>',
+      '  <h1>{{ title }}</h1>',
+      '</main>',
       ''
     ].join('\n')
   },
@@ -44,26 +42,6 @@ const INITIAL_FILES: WebCodeBackupFileItem[] = [
   }
 ]
 
-function loadInitialSettings(): EditorSettings {
-  try {
-    const raw = localStorage.getItem(SETTINGS_STORAGE_KEY)
-    if (!raw) return structuredClone(DEFAULT_WEBCODE_SETTINGS)
-    return normalizeSettings(JSON.parse(raw) as Partial<EditorSettings>)
-  } catch {
-    return structuredClone(DEFAULT_WEBCODE_SETTINGS)
-  }
-}
-
-function loadInitialFiles(): WebCodeBackupFileItem[] {
-  try {
-    const raw = localStorage.getItem(FILES_STORAGE_KEY)
-    if (!raw) return structuredClone(INITIAL_FILES)
-    const parsed = JSON.parse(raw) as WebCodeBackupFileItem[]
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(INITIAL_FILES)
-  } catch {
-    return structuredClone(INITIAL_FILES)
-  }
-}
 
 const isBooting = ref<boolean>(true)
 const settings = ref<EditorSettings>(loadInitialSettings())
